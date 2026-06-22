@@ -1,13 +1,21 @@
 import { renderToBuffer } from "@react-pdf/renderer";
 import { createElement } from "react";
 import { sanitizeDiagnosticData } from "@/lib/diagnostic-safety";
-import { calculateFinancialProjection } from "@/lib/scoring";
+import { calculateFinancialProjection, calculateScores } from "@/lib/scoring";
 import { ProposalDocument } from "@/lib/pdf/proposal-document";
 import type { ProposalPdfModel } from "@/lib/pdf/types";
 import type { DiagnosticData } from "@/types/diagnostic";
+import type { Scores } from "@/types/scoring";
 
 export type ProposalPdfPayload = DiagnosticData & {
   generatedAt?: string;
+};
+
+const defaultScores: Scores = {
+  trackingMaturityScore: 0,
+  attributionLossScore: 0,
+  serverSideOpportunityScore: 0,
+  leadFitScore: 0
 };
 
 export async function generateProposalPdf(
@@ -49,44 +57,76 @@ function buildProposalModel(
   payload: DiagnosticData,
   generatedAt?: string
 ): ProposalPdfModel {
-  const projection = calculateFinancialProjection(payload);
-  const visibilityIndex = calculateDataVisibilityIndex(payload);
-  const priority = getImplementationPriority(payload, visibilityIndex);
+  const scores = normalizeScores(payload);
+  const payloadWithScores = { ...payload, scores };
+  const projection = calculateFinancialProjection(payloadWithScores);
+  const visibilityIndex = calculateDataVisibilityIndex(scores);
+  const priority = getImplementationPriority(scores, visibilityIndex);
 
   return {
-    payload,
+    payload: payloadWithScores,
     generatedAt: generatedAt ?? new Date().toISOString(),
     projection,
     visibilityIndex,
-    priority
+    priority,
+    scores
   };
 }
 
-function calculateDataVisibilityIndex(payload: DiagnosticData) {
+function normalizeScores(payload: DiagnosticData): Scores {
+  if (
+    payload.scores &&
+    typeof payload.scores.trackingMaturityScore === "number" &&
+    typeof payload.scores.attributionLossScore === "number" &&
+    typeof payload.scores.serverSideOpportunityScore === "number" &&
+    typeof payload.scores.leadFitScore === "number"
+  ) {
+    console.info("[proposal-pdf] Scores encontrados no payload.");
+    return payload.scores;
+  }
+
+  console.warn(
+    "[proposal-pdf] Scores ausentes ou incompletos. Recalculando..."
+  );
+
+  try {
+    const recalculated = calculateScores(payload);
+    console.info("[proposal-pdf] Scores recalculados com sucesso.", recalculated);
+    return recalculated;
+  } catch (error) {
+    console.error(
+      "[proposal-pdf] Falha ao recalcular scores. Aplicando fallback seguro.",
+      error
+    );
+    return { ...defaultScores };
+  }
+}
+
+function calculateDataVisibilityIndex(scores: Scores) {
   const score =
-    payload.scores.trackingMaturityScore * 0.42 +
-    (100 - payload.scores.attributionLossScore) * 0.38 +
-    payload.scores.serverSideOpportunityScore * 0.2;
+    scores.trackingMaturityScore * 0.42 +
+    (100 - scores.attributionLossScore) * 0.38 +
+    scores.serverSideOpportunityScore * 0.2;
 
   return Math.max(0, Math.min(100, Math.round(score)));
 }
 
 function getImplementationPriority(
-  payload: DiagnosticData,
+  scores: Scores,
   visibilityIndex: number
 ) {
   if (
     visibilityIndex < 45 ||
-    payload.scores.attributionLossScore >= 75 ||
-    payload.scores.serverSideOpportunityScore >= 85
+    scores.attributionLossScore >= 75 ||
+    scores.serverSideOpportunityScore >= 85
   ) {
     return "Critica";
   }
 
   if (
     visibilityIndex < 65 ||
-    payload.scores.attributionLossScore >= 55 ||
-    payload.scores.serverSideOpportunityScore >= 70
+    scores.attributionLossScore >= 55 ||
+    scores.serverSideOpportunityScore >= 70
   ) {
     return "Alta";
   }

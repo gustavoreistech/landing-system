@@ -664,9 +664,9 @@ function ExecutiveSummaryPage({ model }: { model: ProposalPdfModel }) {
       </View>
 
       <View style={[styles.grid3, { marginTop: 12 }]}>
-        <MiniMetricCard label="Confiabilidade dos dados" value={`${model.scores.trackingMaturityScore}/100`} />
-        <MiniMetricCard label="Risco de perda de atribuicao" value={`${model.scores.attributionLossScore}/100`} />
-        <MiniMetricCard label="Oportunidade de governanca" value={`${model.scores.serverSideOpportunityScore}/100`} />
+        <MiniMetricCard label="Índice de Maturidade de Dados" value={`${model.scores?.trackingMaturityScore ?? 0}/100`} />
+        <MiniMetricCard label="Índice de Risco de Perda de Visibilidade" value={`${model.scores?.attributionLossScore ?? 0}/100`} />
+        <MiniMetricCard label="Potencial de Evolução da Infraestrutura de Dados" value={`${model.scores?.serverSideOpportunityScore ?? 0}/100`} />
       </View>
 
       <Footer pageTitle="Resumo executivo" />
