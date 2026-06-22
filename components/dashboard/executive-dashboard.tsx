@@ -176,7 +176,7 @@ function ExecutiveHeader({ data }: { data: DiagnosticData }) {
       <div className="space-y-5">
         <div className="inline-flex w-fit items-center gap-2 rounded-lg border border-primary/25 bg-primary/10 px-3 py-2 text-sm font-medium text-primary">
           <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-          Diagnostico Executivo de Tracking e Atribuicao
+          Soberior · Engenharia de Dados e Soberania Digital
         </div>
         <div className="space-y-2">
           <h1 className="text-4xl font-semibold tracking-normal sm:text-5xl">
