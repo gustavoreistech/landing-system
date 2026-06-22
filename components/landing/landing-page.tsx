@@ -73,12 +73,12 @@ export function LandingPage() {
     const payload = {
       ...form,
       submittedAt: new Date().toISOString(),
-      source: "attribution-loss-diagnostic"
+      source: "soberior-diagnostic"
     };
 
     try {
       window.localStorage.setItem(
-        "attribution-loss-diagnostic-lead",
+        "soberior-diagnostic-lead",
         JSON.stringify(payload)
       );
     } catch {
@@ -111,9 +111,13 @@ function Hero() {
     <section className="relative min-h-[92vh] px-4 pb-14 pt-6 sm:pb-20">
       <div className="container">
         <nav className="flex items-center justify-between py-4">
-          <Link href="/landing" className="text-sm font-semibold text-foreground">
-            Attribution Loss Diagnostic
-          </Link>
+          <div className="flex items-center gap-2">
+            <div className="h-8 w-8 rounded-lg bg-primary" />
+            <div>
+              <p className="text-sm font-bold text-foreground">Soberior</p>
+              <p className="text-xs text-muted-foreground">Engenharia de Dados e Soberania Digital</p>
+            </div>
+          </div>
           <Button asChild variant="secondary" size="default">
             <a href="#diagnostico">Iniciar agora</a>
           </Button>
@@ -129,22 +133,20 @@ function Hero() {
           >
             <div className="inline-flex items-center gap-2 rounded-lg border border-primary/25 bg-primary/10 px-3 py-2 text-sm text-primary">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              Diagnostico gratuito de visibilidade dos dados
+              Diagnóstico gratuito de visibilidade e governança de dados
             </div>
             <div className="space-y-5">
               <h1 className="text-4xl font-semibold tracking-normal text-foreground sm:text-5xl lg:text-6xl">
-                Descubra quanta receita pode estar invisivel nos relatorios de
-                Meta, Google e GA4
+                Descubra quanto da sua operação pode estar invisível para Meta, Google e GA4
               </h1>
               <p className="max-w-2xl text-lg leading-8 text-muted-foreground">
-                Faca um diagnostico gratuito e veja se suas decisoes de midia
-                estao sendo tomadas com dados confiaveis.
+                Faça um diagnóstico de visibilidade e governança de dados para entender se suas campanhas estão tomando decisões com sinais incompletos.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg">
                 <a href="#diagnostico">
-                  Iniciar Diagnostico Gratuito
+                  Iniciar Diagnóstico Gratuito
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </Button>
@@ -165,7 +167,7 @@ function Hero() {
               <div className="mb-4 flex items-center justify-between border-b border-border pb-4">
                 <div>
                   <p className="text-sm text-muted-foreground">Visibilidade estimada</p>
-                  <p className="text-2xl font-semibold">Data Visibility</p>
+                  <p className="text-2xl font-semibold">Índice de Visibilidade dos Dados</p>
                 </div>
                 <div className="rounded-lg bg-accent/15 px-3 py-2 text-sm font-semibold text-accent">
                   Auditoria

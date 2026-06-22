@@ -57,7 +57,7 @@ export async function POST(request: Request) {
       bytes: pdf.byteLength
     });
 
-    return new Response(pdf, {
+    return new Response(new Blob([pdf]), {
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": `attachment; filename="${filename}"`,

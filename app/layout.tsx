@@ -9,14 +9,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Attribution Loss Platform | Soberior",
+  title: "Soberior | Engenharia de Dados e Soberania Digital",
   description:
-    "Diagnostico para e-commerces e negocios digitais avaliarem confiabilidade dos dados, recuperacao de atribuicao e qualidade dos sinais enviados para Meta, Google e GA4.",
-  metadataBase: new URL("https://attribution-loss-diagnostic.example"),
+    "Diagnóstico de visibilidade, qualidade e governança de dados para empresas que dependem de mídia paga, analytics e infraestrutura server-side.",
+  metadataBase: new URL("https://soberior.com.br"),
   openGraph: {
-    title: "Attribution Loss Platform",
+    title: "Soberior | Engenharia de Dados e Soberania Digital",
     description:
-      "Descubra se suas decisoes de midia estao sendo tomadas com dados confiaveis.",
+      "Descubra se suas decisões de mídia estão sendo tomadas com dados confiáveis.",
     type: "website"
   }
 };

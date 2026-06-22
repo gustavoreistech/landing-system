@@ -1,6 +1,6 @@
-# Attribution Loss Platform
+# Soberior — Engenharia de Dados e Soberania Digital
 
-Produto SaaS consultivo para diagnosticar perda potencial de atribuicao, qualidade de dados e oportunidade de Server-Side Tracking em e-commerces e negocios digitais.
+Plataforma de diagnóstico comercial e técnico para avaliar visibilidade de dados, qualidade de sinais, perda de atribuição e oportunidades de governança de dados de marketing.
 
 ## Stack
 

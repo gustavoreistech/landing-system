@@ -536,8 +536,8 @@ export function ProposalDocument({ model }: { model: ProposalPdfModel }) {
     <Document
       title={`Proposta Comercial - ${model.payload.leadInfo.companyName}`}
       author="Soberior"
-      creator="Attribution Loss Platform"
-      producer="Attribution Loss Platform"
+      creator="Soberior - Engenharia de Dados e Soberania Digital"
+      producer="Soberior - Engenharia de Dados e Soberania Digital"
       language="pt-BR"
     >
       <CoverPage model={model} />

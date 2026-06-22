@@ -148,12 +148,12 @@ export const investmentOptions = [
 export type InvestmentOption = (typeof investmentOptions)[number];
 
 export const diagnosticSignals = [
-  "Sinais Meta",
-  "Sinais Google",
-  "GA4 eventos",
-  "Governanca Server-Side",
-  "Deduplicacao",
-  "Consentimento"
+  "Qualidade dos Sinais",
+  "Governança de Dados",
+  "Visibilidade Meta",
+  "Visibilidade Google",
+  "Infraestrutura Server-Side",
+  "Soberania Digital"
 ];
 
 export const heroMetrics = [

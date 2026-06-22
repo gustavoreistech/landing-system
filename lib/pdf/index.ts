@@ -13,7 +13,7 @@ export type ProposalPdfPayload = DiagnosticData & {
 export async function generateProposalPdf(
   payload: ProposalPdfPayload
 ): Promise<Uint8Array> {
-  console.info("[proposal-pdf] Inicio da geracao do PDF.", {
+  console.info("[proposal-pdf] Início da geração do PDF Soberior.", {
     companyName: payload?.leadInfo?.companyName ?? "desconhecido"
   });
 

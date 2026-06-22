@@ -81,7 +81,7 @@ export function ProposalActions({ data }: { data: DiagnosticData }) {
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-foreground">
-              Proposta premium indisponivel
+              Proposta Soberior indisponível
             </p>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">
               {errorMessage}

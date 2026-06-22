@@ -289,7 +289,7 @@ export function DiagnosticCalculator() {
             <header className="space-y-5">
               <div className="inline-flex items-center gap-2 rounded-lg border border-primary/25 bg-primary/10 px-3 py-2 text-sm font-medium text-primary">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                Diagnostico assistido
+                Soberior · Diagnóstico assistido
               </div>
               <div className="max-w-3xl space-y-3">
                 <h1 className="text-4xl font-semibold tracking-normal sm:text-5xl">

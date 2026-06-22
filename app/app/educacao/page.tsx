@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { EducationFlow } from "@/components/education/education-flow";
 
 export const metadata: Metadata = {
-  title: "Educacao | Attribution Loss Platform",
-  description: "Educacao interativa sobre perda de atribuicao."
+  title: "Educação | Soberior",
+  description: "Educação interativa sobre visibilidade e governança de dados."
 };
 
 export default function EducacaoPage() {

@@ -54,9 +54,9 @@ export function calculateScores(data: ScoreInput): Scores {
     "Magento"
   ].includes(data.leadInfo.platform);
 
-  let trackingMaturityScore = 86;
-  let attributionLossScore = 14;
-  let serverSideOpportunityScore = 30;
+  let trackingMaturityScore = 86; // Índice de Maturidade de Dados
+  let attributionLossScore = 14; // Índice de Risco de Perda de Visibilidade
+  let serverSideOpportunityScore = 30; // Potencial de Evolução da Infraestrutura de Dados
   let leadFitScore = 44;
 
   if (!data.trackingInfo.usesMetaCapi) {

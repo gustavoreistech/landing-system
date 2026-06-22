@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { DiagnosticCalculator } from "@/components/calculator/diagnostic-calculator";
 
 export const metadata: Metadata = {
-  title: "Calculadora | Attribution Loss Platform",
-  description: "Calculadora diagnostica de perda potencial de atribuicao."
+  title: "Diagnóstico | Soberior",
+  description: "Diagnóstico de visibilidade e governança de dados de marketing."
 };
 
 export default function CalculadoraPage() {
